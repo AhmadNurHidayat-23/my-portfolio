@@ -14,7 +14,7 @@
     <div class="contact-container">
 
         {{-- Top: Eyebrow Row --}}
-        <div class="contact-eyebrow-row">
+        <div class="contact-eyebrow-row" data-reveal="footer">
             <span class="contact-section-index">
                 07 / CONTACT &amp; COLLABORATION
             </span>
@@ -25,7 +25,7 @@
         </div>
 
         {{-- Main CTA Heading & Action Block --}}
-        <div class="contact-cta-wrapper">
+        <div class="contact-cta-wrapper" data-reveal="footer" data-reveal-stagger="1">
             <div class="contact-heading-group">
                 <h2 class="contact-editorial-heading">
                     <span class="contact-heading-white">Tertarik bekerja sama?</span>
@@ -55,7 +55,7 @@
         {{-- Middle: 4-Column Footer Information --}}
         <div class="contact-info-grid">
             {{-- Column 1: Personal Identity --}}
-            <div class="contact-col contact-identity-col">
+            <div class="contact-col contact-identity-col" data-reveal="footer">
                 <h3 class="contact-identity-name">Ahmad Nur Hidayat.</h3>
                 <p class="contact-identity-role">Web &amp; Mobile Developer</p>
                 <p class="contact-identity-tagline">Building thoughtful digital experiences.</p>
@@ -69,7 +69,7 @@
             </div>
 
             {{-- Column 2: Expertise --}}
-            <div class="contact-col contact-expertise-col">
+            <div class="contact-col contact-expertise-col" data-reveal="footer" data-reveal-stagger="1">
                 <h4 class="contact-col-title">Expertise</h4>
                 <ul class="contact-text-list" role="list">
                     <li>Web Development</li>
@@ -80,7 +80,7 @@
             </div>
 
             {{-- Column 3: Explore Navigation --}}
-            <div class="contact-col contact-nav-col">
+            <div class="contact-col contact-nav-col" data-reveal="footer" data-reveal-stagger="2">
                 <h4 class="contact-col-title">Explore</h4>
                 <ul class="contact-nav-list" role="list">
                     <li><a href="#hero" class="contact-footer-link">Home</a></li>
@@ -93,7 +93,7 @@
             </div>
 
             {{-- Column 4: Let's Connect --}}
-            <div class="contact-col contact-social-col">
+            <div class="contact-col contact-social-col" data-reveal="footer" data-reveal-stagger="3">
                 <h4 class="contact-col-title">Let's Connect</h4>
                 <ul class="contact-social-list" role="list">
                     <li>
@@ -146,7 +146,7 @@
         </div>
 
         {{-- Bottom: Copyright & Back To Top --}}
-        <div class="contact-bottom-bar">
+        <div class="contact-bottom-bar" data-reveal="footer" data-reveal-stagger="2">
             <p class="contact-copyright">
                 © {{ $currentYear }} Ahmad Nur Hidayat. All rights reserved.
             </p>

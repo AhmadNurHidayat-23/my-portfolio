@@ -1,5 +1,6 @@
 @props([
     'certificate' => [],
+    'stagger' => 0,
 ])
 
 @php
@@ -12,7 +13,7 @@
     $imageVersion = $image && file_exists(public_path($image)) ? (string) filemtime(public_path($image)) : '1';
 @endphp
 
-<article class="certificate-card">
+<article class="certificate-card" data-reveal="card" @if ($stagger > 0) data-reveal-stagger="{{ $stagger }}" @endif>
     {{-- Left: Certificate Preview Frame --}}
     <div class="certificate-media-wrapper">
         @if ($image)

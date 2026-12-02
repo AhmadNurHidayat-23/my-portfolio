@@ -21,11 +21,13 @@
             </h1>
         </div>
 
-        {{-- Bottom-Left Navigation: Vertical Stack --}}
+        {{-- Bottom-Left Navigation: Vertical Stack (Desktop) / Horizontal Row (Mobile) --}}
         <div class="hero-bottom-nav">
             <a href="#about" class="hero-vertical-link">
                 Biography
             </a>
+
+            <span class="hero-nav-divider" aria-hidden="true"></span>
 
             @if (config('portfolio.cv_url'))
                 <a href="{{ config('portfolio.cv_url') }}" target="_blank" rel="noopener noreferrer" class="hero-vertical-link">
@@ -36,6 +38,8 @@
                     CV
                 </span>
             @endif
+
+            <span class="hero-nav-divider" aria-hidden="true"></span>
 
             <a href="#contact" class="hero-touch-rectangle-btn">
                 Get in touch

@@ -11,7 +11,7 @@
     <div class="projects-container">
         
         {{-- Section Header --}}
-        <div class="projects-header-row">
+        <div class="projects-header-row" data-reveal="editorial">
             <div>
                 <span class="projects-section-index">
                     03 / Works
@@ -34,7 +34,7 @@
         {{-- Compact Editorial Project Grid --}}
         <div class="projects-grid">
             @forelse ($projects as $project)
-                <x-project-card :project="$project" />
+                <x-project-card :project="$project" :stagger="$loop->index % 3" />
             @empty
                 <div class="projects-empty-state">
                     <h3 class="projects-empty-title">Repositories Updating</h3>
@@ -57,7 +57,7 @@
         </div>
 
         {{-- All Repositories Action --}}
-        <div class="projects-actions-container">
+        <div class="projects-actions-container" data-reveal="editorial">
             <a
                 href="https://github.com/AhmadNurHidayat-23?tab=repositories"
                 target="_blank"

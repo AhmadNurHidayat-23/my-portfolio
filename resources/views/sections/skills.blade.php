@@ -11,7 +11,7 @@
     <div class="skills-container">
         
         {{-- Section Header --}}
-        <div class="skills-header-wrapper">
+        <div class="skills-header-wrapper" data-reveal="editorial">
             <span class="skills-section-index">
                 02 / Expertise
             </span>
@@ -29,6 +29,7 @@
                 <x-technology-logo
                     :name="$tech['name']"
                     :icon="$tech['icon']"
+                    :stagger="$loop->index % 6"
                 />
             @endforeach
         </div>

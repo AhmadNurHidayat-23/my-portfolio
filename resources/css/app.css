@@ -5,6 +5,7 @@
 @import './components/certificate-card.css';
 @import './components/service-item.css';
 @import './sections/hero.css';
+@import './sections/hero-mobile.css';
 @import './sections/about.css';
 @import './sections/skills.css';
 @import './sections/projects.css';
@@ -14,6 +15,7 @@
 @import './sections/contact-footer.css';
 @import './pages/project-detail.css';
 @import './components/whatsapp.css';
+@import './custom/scroll-reveal.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Editorial Hero Section — Mobile Responsive Refinement (320px–767px)
+   Matches reference visual: centered large monochrome cutout portrait with
+   natural bottom white fade, single-line headline, horizontal bottom-left nav
+   with vertical hairline dividers, aligned with Floating WhatsApp on right.
+   ========================================================================== */
+
+@media (max-width: 767px) {
+    .hero-reference-section {
+        justify-content: space-between;
+        padding: clamp(1.35rem, 6.2svh, 3.5rem) clamp(1rem, 4.5vw, 1.5rem) 1.5rem;
+    }
+
+    .hero-content-wrapper {
+        display: contents;
+    }
+
+    .hero-headline-container {
+        order: 1;
+        position: relative;
+        z-index: 20;
+        flex-shrink: 0;
+        max-width: 100%;
+    }
+
+    .hero-signature-wrap {
+        width: clamp(132px, 38vw, 185px);
+        margin-left: -0.2rem;
+        margin-bottom: -0.15rem;
+    }
+
+    .hero-editorial-title {
+        font-size: clamp(1.4rem, 6.8vw, 2rem);
+        line-height: 1.05;
+    }
+
+    .hero-name-line {
+        white-space: nowrap;
+    }
+
+    .hero-portrait-stage {
+        order: 2;
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: calc(100% + clamp(2rem, 9vw, 3rem));
+        max-width: none;
+        margin-left: calc(-1 * clamp(1rem, 4.5vw, 1.5rem));
+        margin-right: calc(-1 * clamp(1rem, 4.5vw, 1.5rem));
+        margin-top: clamp(0.25rem, 1.5svh, 1rem);
+        margin-bottom: -2rem;
+        height: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow: hidden;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .hero-portrait-stage::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 22%;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.78) 65%,
+            #FFFFFF 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .hero-portrait-stage picture {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-cutout-img {
+        width: 112vw;
+        height: auto;
+        max-width: none;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center top;
+        -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 95%);
+        mask-image: linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 95%);
+    }
+
+    .hero-bottom-nav {
+        order: 3;
+        position: relative;
+        z-index: 25;
+        flex-shrink: 0;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: clamp(0.6rem, 2.6vw, 0.95rem);
+        min-height: 60px;
+        margin-top: 0;
+        padding-right: 4.5rem;
+    }
+
+    .hero-vertical-link,
+    .hero-touch-rectangle-btn {
+        font-size: clamp(0.75rem, 3.3vw, 0.875rem);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+    }
+
+    .hero-touch-rectangle-btn {
+        border: none;
+        padding: 0;
+        background-color: transparent;
+        color: #000000;
+    }
+
+    .hero-touch-rectangle-btn:hover {
+        background-color: transparent;
+        color: #000000;
+        opacity: 0.6;
+    }
+
+    .hero-nav-divider {
+        display: inline-block;
+        width: 1px;
+        height: 0.9rem;
+        background-color: #B5B5B5;
+        flex-shrink: 0;
+    }
+}
+
+/* Tall mobile screens (e.g. 390x844, 430x932): balance portrait presence */
+@media (max-width: 767px) and (max-aspect-ratio: 9/17) {
+    .hero-portrait-stage {
+        align-items: center;
+    }
+
+    .hero-portrait-stage picture {
+        align-items: center;
+    }
+
+    .hero-cutout-img {
+        width: 124vw;
+        -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 98%);
+        mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 98%);
+    }
+}

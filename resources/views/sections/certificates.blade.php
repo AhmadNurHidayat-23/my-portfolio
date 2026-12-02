@@ -11,7 +11,7 @@
     <div class="certificates-container">
 
         {{-- Section Header --}}
-        <div class="certificates-header-row">
+        <div class="certificates-header-row" data-reveal="editorial">
             <div>
                 <span class="certificates-section-index">
                     04 / Certificates
@@ -34,7 +34,7 @@
         {{-- Editorial 2-Column Grid (Desktop) / 1-Column (Mobile) --}}
         <div class="certificates-grid">
             @forelse ($certificatesList as $certificate)
-                <x-certificate-card :certificate="$certificate" />
+                <x-certificate-card :certificate="$certificate" :stagger="$loop->index % 2" />
             @empty
                 <div class="certificates-empty-state">
                     <p class="certificates-empty-text">No certificates available at this time.</p>

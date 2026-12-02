@@ -17,7 +17,7 @@
     <div class="services-container">
 
         {{-- Section Header --}}
-        <div class="services-header-row">
+        <div class="services-header-row" data-reveal="editorial">
             <div>
                 <span class="services-section-index">
                     06 / EXPERTISE &amp; SERVICES
@@ -36,12 +36,12 @@
         {{-- 2-Column Editorial Services Grid --}}
         <div class="services-grid">
             @foreach ($servicesList as $service)
-                <x-service-item :service="$service" />
+                <x-service-item :service="$service" :stagger="$loop->index % 2" />
             @endforeach
         </div>
 
         {{-- Editorial Minimalist CTA --}}
-        <div class="services-cta-row">
+        <div class="services-cta-row" data-reveal="editorial">
             <span class="services-cta-label">Have a project in mind?</span>
             <a
                 href="{{ $contactUrl }}"

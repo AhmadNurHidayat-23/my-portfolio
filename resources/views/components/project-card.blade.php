@@ -1,5 +1,6 @@
 @props([
     'project' => [],
+    'stagger' => 0,
 ])
 
 @php
@@ -12,7 +13,7 @@
     $detailRoute = route('projects.show', $slug);
 @endphp
 
-<article class="project-card group">
+<article class="project-card group" data-reveal="card" @if ($stagger > 0) data-reveal-stagger="{{ $stagger }}" @endif>
     {{-- 16:10 Aspect Ratio Visual Preview --}}
     <div class="project-card-media">
         <a href="{{ $detailRoute }}" class="project-card-media-link" aria-label="View details for {{ $name }}">

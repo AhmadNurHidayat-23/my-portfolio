@@ -3,7 +3,7 @@
         <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-start">
             
             {{-- Left Column: Section Index & Heading --}}
-            <div class="lg:col-span-5 mb-10 lg:mb-0">
+            <div class="lg:col-span-5 mb-10 lg:mb-0" data-reveal="editorial">
                 <span class="about-section-index">
                     01 / About
                 </span>
@@ -14,20 +14,20 @@
 
             {{-- Right Column: Biography Content & Details --}}
             <div class="lg:col-span-7 flex flex-col gap-6">
-                <p class="about-editorial-lead">
+                <p class="about-editorial-lead" data-reveal="editorial" data-reveal-stagger="1">
                     I am Ahmad Nur Hidayat, a Web & Mobile Developer and Diploma III Informatics Engineering student at Politeknik Negeri Cilacap, passionate about building modern, functional, and meaningful digital experiences.
                 </p>
 
-                <p class="about-editorial-paragraph">
+                <p class="about-editorial-paragraph" data-reveal="editorial" data-reveal-stagger="2">
                     I focus on developing responsive web applications, mobile applications, reliable backend systems, and intuitive user interfaces. Working with technologies such as PHP, Laravel, and modern development tools, I aim to create solutions that are efficient, maintainable, and built with attention to detail.
                 </p>
 
-                <p class="about-editorial-paragraph">
+                <p class="about-editorial-paragraph" data-reveal="editorial" data-reveal-stagger="2">
                     For me, software development is more than just writing code. It's about solving real problems, creating better user experiences, and continuously learning to turn ideas into meaningful digital solutions.
                 </p>
 
                 {{-- Editorial Metadata Grid --}}
-                <div class="about-meta-grid">
+                <div class="about-meta-grid" data-reveal="editorial" data-reveal-stagger="3">
                     <div class="about-meta-item">
                         <span class="about-meta-label">Identity</span>
                         <span class="about-meta-value">Ahmad Nur Hidayat</span>

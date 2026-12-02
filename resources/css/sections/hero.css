@@ -125,6 +125,10 @@
     cursor: not-allowed;
 }
 
+.hero-nav-divider {
+    display: none;
+}
+
 /* Rectangular Get in Touch button — 1px black border, 0 radius */
 .hero-touch-rectangle-btn {
     display: inline-flex;
@@ -153,9 +157,9 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 65vw;
-    max-width: 360px;
-    height: 55svh;
+    width: 54vw;
+    max-width: 440px;
+    height: 68svh;
     display: flex;
     justify-content: flex-end;
     align-items: flex-end;
@@ -181,7 +185,8 @@
 .hero-cutout-img {
     width: auto;
     height: 100%;
-    max-height: 55svh;
+    max-width: 100%;
+    max-height: 68svh;
     object-fit: contain;
     object-position: right bottom;
     filter: grayscale(100%);
@@ -191,6 +196,7 @@
 
 @media (min-width: 1024px) {
     .hero-cutout-img {
+        max-width: none;
         max-height: 98svh;
         height: 98svh;
         width: auto;

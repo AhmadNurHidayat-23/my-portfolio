@@ -27,25 +27,28 @@ class AboutSkillsTest extends TestCase
         $response->assertSee('skills-unified-grid', false);
         $response->assertDontSee('skills-category-row', false);
 
-        // Verify Required Technologies
-        $response->assertSee('HTML5');
-        $response->assertSee('CSS3');
-        $response->assertSee('JavaScript');
-        $response->assertSee('React');
-        $response->assertSee('Tailwind CSS');
-        $response->assertSee('Blade');
-        $response->assertSee('PHP');
-        $response->assertSee('Laravel');
-        $response->assertSee('C++');
-        $response->assertSee('Flutter');
-        $response->assertSee('Dart');
-        $response->assertSee('MySQL');
-        $response->assertSee('MariaDB');
-        $response->assertSee('Git');
-        $response->assertSee('GitHub');
-        $response->assertSee('Vite');
-        $response->assertSee('Composer');
-        $response->assertSee('NPM');
+        // Verify Required & GitHub-Verified Technologies
+        $expectedTechnologies = [
+            'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js',
+            'Vue.js', 'Tailwind CSS', 'Blade', 'Inertia.js', 'PHP', 'Laravel',
+            'CodeIgniter', 'Node.js', 'Express.js', 'Python', 'FastAPI', 'Flask',
+            'Java', 'C++', 'Flutter', 'Dart', 'MySQL', 'MariaDB', 'SQLite',
+            'Socket.IO', 'Git', 'GitHub', 'GitHub Actions', 'Docker', 'Vite',
+            'Composer', 'NPM', 'Vitest', 'Playwright', 'pytest',
+        ];
+
+        foreach ($expectedTechnologies as $tech) {
+            $response->assertSee($tech);
+        }
+
+        // Verify no duplicate technology names and all configured icons exist
+        $configured = config('portfolio.technologies', []);
+        $names = array_column($configured, 'name');
+        $this->assertCount(count(array_unique($names)), $names);
+
+        foreach ($configured as $tech) {
+            $this->assertFileExists(public_path($tech['icon']));
+        }
 
         // Verify Technology Logo Component structure & Accessibility
         $response->assertSee('class="tech-logo-item"', false);

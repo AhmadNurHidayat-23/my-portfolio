@@ -1,6 +1,7 @@
 @props([
     'name',
     'icon',
+    'stagger' => 0,
 ])
 
 <div
@@ -8,6 +9,8 @@
     tabindex="0"
     role="img"
     aria-label="{{ $name }}"
+    data-reveal="logo"
+    @if ($stagger > 0) data-reveal-stagger="{{ $stagger }}" @endif
 >
     <div class="tech-logo-icon-wrapper">
         <img

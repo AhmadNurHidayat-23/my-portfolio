@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Smooth Scrolling & Editorial Scroll Reveal System
+   Swiss Editorial Minimalist — GPU-composited opacity & translate3d only
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Base pre-reveal state (applied only when JS enables .has-scroll-reveal) */
+.has-scroll-reveal [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition-property: opacity, transform;
+    transition-duration: 600ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
+}
+
+/* Section-calibrated variants (15–24px slide-up, 550–660ms duration) */
+.has-scroll-reveal [data-reveal='editorial'] {
+    transform: translate3d(0, 18px, 0);
+    transition-duration: 640ms;
+}
+
+.has-scroll-reveal [data-reveal='card'] {
+    transform: translate3d(0, 22px, 0);
+    transition-duration: 620ms;
+}
+
+.has-scroll-reveal [data-reveal='logo'] {
+    transform: translate3d(0, 16px, 0);
+    transition-duration: 540ms;
+}
+
+.has-scroll-reveal [data-reveal='service'] {
+    transform: translate3d(0, 18px, 0);
+    transition-duration: 620ms;
+}
+
+.has-scroll-reveal [data-reveal='footer'] {
+    transform: translate3d(0, 20px, 0);
+    transition-duration: 650ms;
+}
+
+/* Preserve existing hover border transitions on cards/services */
+.has-scroll-reveal .certificate-card[data-reveal],
+.has-scroll-reveal .service-item[data-reveal] {
+    transition-property: opacity, transform, border-color;
+}
+
+/* Revealed state */
+.has-scroll-reveal [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Instant offscreen reset (prevents flicker when resetting below viewport) */
+.has-scroll-reveal [data-reveal].is-resetting {
+    transition: none !important;
+}
+
+/* Stagger delays (85–110ms intervals) */
+.has-scroll-reveal [data-reveal-stagger='1'].is-revealed { transition-delay: 90ms; }
+.has-scroll-reveal [data-reveal-stagger='2'].is-revealed { transition-delay: 180ms; }
+.has-scroll-reveal [data-reveal-stagger='3'].is-revealed { transition-delay: 270ms; }
+.has-scroll-reveal [data-reveal-stagger='4'].is-revealed { transition-delay: 360ms; }
+.has-scroll-reveal [data-reveal-stagger='5'].is-revealed { transition-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .has-scroll-reveal [data-reveal],
+    .has-scroll-reveal [data-reveal].is-revealed {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
