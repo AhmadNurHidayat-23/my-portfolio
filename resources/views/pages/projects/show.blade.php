@@ -120,14 +120,17 @@
                         @php
                             $urlPath = parse_url($imageUrl, PHP_URL_PATH);
                             $relativeImg = $urlPath ? ltrim($urlPath, '/') : null;
+                            $imgVersion = $relativeImg && file_exists(public_path($relativeImg)) ? (string) filemtime(public_path($relativeImg)) : '1';
                             $webpRelative = $relativeImg ? preg_replace('/\.(png|jpe?g)$/i', '.webp', $relativeImg) : null;
                             $hasWebp = $webpRelative && file_exists(public_path($webpRelative));
+                            $webpVersion = $hasWebp ? (string) filemtime(public_path($webpRelative)) : $imgVersion;
+                            $versionedSrc = str_starts_with($imageUrl, 'http') ? $imageUrl : $imageUrl . '?v=' . $imgVersion;
                         @endphp
                         @if ($hasWebp)
                             <picture>
-                                <source srcset="{{ asset($webpRelative) }}" type="image/webp">
+                                <source srcset="{{ asset($webpRelative) }}?v={{ $webpVersion }}" type="image/webp">
                                 <img
-                                    src="{{ $imageUrl }}"
+                                    src="{{ $versionedSrc }}"
                                     alt="Visual showcase of {{ $name }}"
                                     loading="eager"
                                     class="project-detail-cover-image"
@@ -135,7 +138,7 @@
                             </picture>
                         @else
                             <img
-                                src="{{ $imageUrl }}"
+                                src="{{ $versionedSrc }}"
                                 alt="Visual showcase of {{ $name }}"
                                 loading="eager"
                                 class="project-detail-cover-image"
